@@ -1,17 +1,24 @@
 import { test as base } from '@playwright/test';
 import { CatalogPage } from '@pages/CatalogPage';
 import { CheckoutPage } from '@pages/CheckoutPage';
+import { FavoritesPage } from '@pages/FavoritesPage';
 import { LoginPage } from '@pages/LoginPage';
 import { ProductDetailPage } from '@pages/ProductDetailPage';
+import { ToolshopApiClient } from '@utils/apiClient';
 
-type PageFixtures = {
+type AppFixtures = {
+  apiClient: ToolshopApiClient;
   loginPage: LoginPage;
   catalogPage: CatalogPage;
   productDetailPage: ProductDetailPage;
   checkoutPage: CheckoutPage;
+  favoritesPage: FavoritesPage;
 };
 
-export const test = base.extend<PageFixtures>({
+export const test = base.extend<AppFixtures>({
+  apiClient: async ({ request }, use) => {
+    await use(new ToolshopApiClient(request));
+  },
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
@@ -23,6 +30,9 @@ export const test = base.extend<PageFixtures>({
   },
   checkoutPage: async ({ page }, use) => {
     await use(new CheckoutPage(page));
+  },
+  favoritesPage: async ({ page }, use) => {
+    await use(new FavoritesPage(page));
   },
 });
 

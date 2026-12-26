@@ -10,6 +10,7 @@ export class ProductDetailPage {
   readonly decreaseQuantityButton: Locator;
   readonly addToCartButton: Locator;
   readonly addToFavoritesButton: Locator;
+  readonly navToggleButton: Locator;
   readonly navCart: Locator;
   readonly cartQuantity: Locator;
 
@@ -23,6 +24,7 @@ export class ProductDetailPage {
     this.decreaseQuantityButton = page.getByTestId('decrease-quantity');
     this.addToCartButton = page.getByTestId('add-to-cart');
     this.addToFavoritesButton = page.getByTestId('add-to-favorites');
+    this.navToggleButton = page.getByRole('button', { name: 'Toggle navigation' });
     this.navCart = page.getByTestId('nav-cart');
     this.cartQuantity = page.getByTestId('cart-quantity');
   }
@@ -39,6 +41,9 @@ export class ProductDetailPage {
   }
 
   async goToCart(): Promise<void> {
+    if (!(await this.navCart.isVisible()) && (await this.navToggleButton.isVisible())) {
+      await this.navToggleButton.click();
+    }
     await this.navCart.click();
   }
 }

@@ -10,12 +10,14 @@ export type SortOption =
 
 export class CatalogPage {
   readonly page: Page;
+  readonly filtersToggleButton: Locator;
   readonly searchInput: Locator;
   readonly searchSubmitButton: Locator;
   readonly searchResetButton: Locator;
   readonly sortSelect: Locator;
   readonly productNames: Locator;
   readonly productPrices: Locator;
+  readonly noResultsMessage: Locator;
   readonly navSignIn: Locator;
   readonly navUserMenu: Locator;
   readonly navCart: Locator;
@@ -23,24 +25,38 @@ export class CatalogPage {
 
   constructor(page: Page) {
     this.page = page;
+    this.filtersToggleButton = page.getByRole('button', { name: 'Filters' });
     this.searchInput = page.getByTestId('search-query');
     this.searchSubmitButton = page.getByTestId('search-submit');
     this.searchResetButton = page.getByTestId('search-reset');
     this.sortSelect = page.getByTestId('sort');
     this.productNames = page.getByTestId('product-name');
     this.productPrices = page.getByTestId('product-price');
+    this.noResultsMessage = page.getByTestId('no-results');
     this.navSignIn = page.getByTestId('nav-sign-in');
     this.navUserMenu = page.getByTestId('nav-menu');
     this.navCart = page.getByTestId('nav-cart');
     this.cartQuantity = page.getByTestId('cart-quantity');
   }
 
-  async goto(): Promise<void> {
+  async goto(options: { waitForProducts?: boolean } = {}): Promise<void> {
+    const { waitForProducts = true } = options;
     await this.page.goto('/');
-    await this.productNames.first().waitFor({ state: 'visible' });
+    if (waitForProducts) {
+      await this.productNames.first().waitFor({ state: 'visible' });
+    }
+  }
+
+  async openFiltersIfCollapsed(): Promise<void> {
+    await this.searchInput.waitFor({ state: 'attached' });
+    if ((await this.filtersToggleButton.isVisible()) && !(await this.searchInput.isVisible())) {
+      await this.filtersToggleButton.click();
+      await this.searchInput.waitFor({ state: 'visible' });
+    }
   }
 
   async searchFor(query: string): Promise<void> {
+    await this.openFiltersIfCollapsed();
     await this.searchInput.fill(query);
     await Promise.all([
       this.page.waitForResponse(
@@ -51,6 +67,7 @@ export class CatalogPage {
   }
 
   async resetSearch(): Promise<void> {
+    await this.openFiltersIfCollapsed();
     await Promise.all([
       this.page.waitForResponse(
         (res) => res.url().includes('/products') && res.status() === 200
@@ -60,6 +77,7 @@ export class CatalogPage {
   }
 
   async sortBy(option: SortOption): Promise<void> {
+    await this.openFiltersIfCollapsed();
     await Promise.all([
       this.page.waitForResponse(
         (res) => res.url().endsWith('/products') && res.status() === 200
