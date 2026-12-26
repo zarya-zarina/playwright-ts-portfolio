@@ -1,12 +1,12 @@
-import { type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export interface BillingAddress {
   country: string;
   postalCode: string;
   houseNumber: string;
-  street: string;
-  city: string;
-  state: string;
+  street?: string;
+  city?: string;
+  state?: string;
 }
 
 export type PaymentMethod =
@@ -68,10 +68,39 @@ export class CheckoutPage {
   async fillBillingAddress(address: BillingAddress): Promise<void> {
     await this.countrySelect.selectOption(address.country);
     await this.postalCodeInput.fill(address.postalCode);
-    await this.houseNumberInput.fill(address.houseNumber);
-    await this.streetInput.fill(address.street);
-    await this.cityInput.fill(address.city);
-    await this.stateInput.fill(address.state);
+
+    // Wait for Toolshop's debounced postcode lookup to resolve so the backend-validated
+    // street/city/state are populated before proceeding to payment.
+    const [lookupResponse] = await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/postcode-lookup') && res.status() === 200
+      ),
+      this.houseNumberInput.fill(address.houseNumber),
+    ]);
+
+    const resolved = (await lookupResponse.json()) as {
+      street?: string;
+      city?: string;
+      state?: string;
+    };
+
+    if (resolved.street) {
+      await expect(this.streetInput).toHaveValue(resolved.street);
+    } else if (address.street) {
+      await this.streetInput.fill(address.street);
+    }
+
+    if (resolved.city) {
+      await expect(this.cityInput).toHaveValue(resolved.city);
+    } else if (address.city) {
+      await this.cityInput.fill(address.city);
+    }
+
+    if (resolved.state) {
+      await expect(this.stateInput).toHaveValue(resolved.state);
+    } else if (address.state) {
+      await this.stateInput.fill(address.state);
+    }
   }
 
   async proceedFromAddress(): Promise<void> {

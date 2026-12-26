@@ -1,13 +1,10 @@
-import { test, expect } from '@playwright/test';
-import { CatalogPage } from '@pages/CatalogPage';
-import { ProductDetailPage } from '@pages/ProductDetailPage';
+import { test, expect } from '@fixtures/base.fixture';
 
 test.describe('Product Catalog', () => {
   test(
     'displays products with names and prices on the home page',
     { tag: ['@smoke', '@regression', '@catalog'] },
-    async ({ page }) => {
-      const catalogPage = new CatalogPage(page);
+    async ({ catalogPage }) => {
       await catalogPage.goto();
 
       const names = await catalogPage.getVisibleProductNames();
@@ -22,8 +19,7 @@ test.describe('Product Catalog', () => {
   test(
     'allows searching for a product and resetting the search',
     { tag: ['@smoke', '@regression', '@catalog'] },
-    async ({ page }) => {
-      const catalogPage = new CatalogPage(page);
+    async ({ catalogPage }) => {
       await catalogPage.goto();
       const initialCount = await catalogPage.productNames.count();
 
@@ -43,8 +39,7 @@ test.describe('Product Catalog', () => {
   test(
     'sorts products by price low to high',
     { tag: ['@regression', '@catalog'] },
-    async ({ page }) => {
-      const catalogPage = new CatalogPage(page);
+    async ({ catalogPage }) => {
       await catalogPage.goto();
 
       await catalogPage.sortBy('price,asc');
@@ -59,10 +54,7 @@ test.describe('Product Catalog', () => {
   test(
     'navigates to product details page from the catalog',
     { tag: ['@regression', '@catalog'] },
-    async ({ page }) => {
-      const catalogPage = new CatalogPage(page);
-      const productDetailPage = new ProductDetailPage(page);
-
+    async ({ page, catalogPage, productDetailPage }) => {
       await catalogPage.goto();
       await catalogPage.openProductByName('Combination Pliers');
 

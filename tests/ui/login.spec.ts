@@ -1,13 +1,14 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@fixtures/base.fixture';
 import { env, requireEnv } from '@config/env';
-import { LoginPage } from '@pages/LoginPage';
+
+// Login specs verify authentication flows from a clean, logged-out state.
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe('Authentication', () => {
   test(
     'customer can sign in with valid credentials',
     { tag: ['@smoke', '@regression', '@auth'] },
-    async ({ page }) => {
-      const loginPage = new LoginPage(page);
+    async ({ page, loginPage }) => {
       const password = requireEnv(env.users.customer.password, 'CUSTOMER_PASSWORD');
 
       await loginPage.goto();
@@ -22,9 +23,7 @@ test.describe('Authentication', () => {
   test(
     'invalid credentials display an error message',
     { tag: ['@regression', '@auth'] },
-    async ({ page }) => {
-      const loginPage = new LoginPage(page);
-
+    async ({ page, loginPage }) => {
       await loginPage.goto();
       await loginPage.login('invalid@example.com', 'wrong-password');
 
@@ -37,9 +36,7 @@ test.describe('Authentication', () => {
   test(
     'submitting empty login form shows field validation errors',
     { tag: ['@regression', '@auth'] },
-    async ({ page }) => {
-      const loginPage = new LoginPage(page);
-
+    async ({ loginPage }) => {
       await loginPage.goto();
       await loginPage.submitButton.click();
 

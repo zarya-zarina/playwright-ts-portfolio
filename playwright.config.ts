@@ -31,8 +31,13 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
 
-  /* Configure projects for API and major browsers */
+  /* Configure projects for auth setup, API, and major browsers */
   projects: [
+    {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+
     {
       name: 'api',
       testMatch: /.*\.api\.spec\.ts/,
@@ -43,20 +48,32 @@ export default defineConfig({
 
     {
       name: 'chromium',
-      testIgnore: /.*\.api\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'] },
+      testIgnore: [/.*\.api\.spec\.ts/, /.*\.setup\.ts/],
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: env.authFile,
+      },
     },
 
     {
       name: 'firefox',
-      testIgnore: /.*\.api\.spec\.ts/,
-      use: { ...devices['Desktop Firefox'] },
+      testIgnore: [/.*\.api\.spec\.ts/, /.*\.setup\.ts/],
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Firefox'],
+        storageState: env.authFile,
+      },
     },
 
     {
       name: 'webkit',
-      testIgnore: /.*\.api\.spec\.ts/,
-      use: { ...devices['Desktop Safari'] },
+      testIgnore: [/.*\.api\.spec\.ts/, /.*\.setup\.ts/],
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Safari'],
+        storageState: env.authFile,
+      },
     },
 
     /* Test against mobile viewports. */

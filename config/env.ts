@@ -6,6 +6,7 @@ dotenv.config({ path: path.resolve(__dirname, '..', '.env'), quiet: true });
 export const env = {
   baseUrl: process.env.BASE_URL || 'https://practicesoftwaretesting.com',
   apiBaseUrl: process.env.API_BASE_URL || 'https://api.practicesoftwaretesting.com',
+  authFile: path.resolve(__dirname, '..', 'playwright', '.auth', 'user.json'),
   users: {
     customer: {
       email: process.env.CUSTOMER_EMAIL || 'customer@practicesoftwaretesting.com',
