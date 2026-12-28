@@ -60,5 +60,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Playwright Rainbow HQ preview running at http://localhost:${PORT} (and http://127.0.0.1:${PORT})`);
+  console.log(`Playwright QA Dashboard preview running at http://localhost:${PORT} (and http://127.0.0.1:${PORT})`);
 });

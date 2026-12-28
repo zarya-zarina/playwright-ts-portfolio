@@ -1,40 +1,50 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-sparkles="on">
+<html lang="en" data-style="professional" data-theme="light" data-sparkles="on">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Lisa Frank-inspired Playwright & TypeScript QA Automation Dashboard for zarya-zarina/playwright-ts-portfolio."
+      content="Zara Zsembery — Playwright & TypeScript QA Automation Portfolio Dashboard showcasing E2E UI, REST API, RBAC/IDOR security, and self-hosted Docker CI."
     />
-    <title>Playwright Rainbow HQ · QA Automation Dashboard</title>
+    <title>Zara Zsembery · Playwright QA Automation Dashboard</title>
 
-    <!-- Custom Rainbow Heart & Sparkle SVG Favicon -->
+    <!-- Clean Professional Favicon (dynamically swaps in Rainbow Mode) -->
     <link
+      id="faviconLink"
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff2ea6'/%3E%3Cstop offset='35%25' stop-color='%23ff9900'/%3E%3Cstop offset='68%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%239b4dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 50S13 38.2 13 24.5C13 18 18.1 13 24.4 13c3.6 0 6.5 1.8 7.6 4.4 1.1-2.6 4-4.4 7.6-4.4C45.9 13 51 18 51 24.5 51 38.2 32 50 32 50z' fill='%23fff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='pg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%23042f2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23pg)'/%3E%3Cpath d='M19 33l9 9 18-20' fill='none' stroke='%235eead4' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
 
-    <!-- Fonts: Fredoka (playful 90s display), Plus Jakarta Sans (crisp UI), JetBrains Mono (code/metrics) -->
+    <!-- Fonts: Plus Jakarta Sans (UI/Headings), JetBrains Mono (metrics/code), Fredoka (Rainbow Mode display) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Apply saved theme before first paint to prevent flash -->
+    <!-- Apply saved style/theme before first paint to prevent flash -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('lf-qa-theme');
+          var savedStyle = localStorage.getItem('qa-dashboard-style');
+          var style = savedStyle === 'rainbow' ? 'rainbow' : 'professional';
+          document.documentElement.setAttribute('data-style', style);
+
+          var savedTheme = localStorage.getItem('lf-qa-theme');
           var prefersDark =
             window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           document.documentElement.setAttribute(
             'data-theme',
-            saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light'
+            savedTheme === 'dark' || savedTheme === 'light'
+              ? savedTheme
+              : prefersDark
+                ? 'dark'
+                : 'light'
           );
+
           var sparkles = localStorage.getItem('lf-qa-sparkles');
           var reduced =
             window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,30 +59,111 @@
   </head>
 
   <body>
-    <!-- Rainbow Leopard-Print Top Binder Ribbon -->
+    <!-- Rainbow Top Binder Ribbon (Rainbow Mode only) -->
     <div class="binder-ribbon" aria-hidden="true"></div>
 
-    <!-- Ambient Background Artwork -->
+    <!-- Ambient Background Artwork (Rainbow Mode only) -->
     <div class="ambient-bg" aria-hidden="true">
       <div class="bg-photo"></div>
       <div class="bg-scrim"></div>
     </div>
 
-    <!-- Foreground Holographic Sparkle Layer (pointer-events: none, toggled by Sparkles button) -->
+    <!-- Foreground Holographic Sparkle Layer (Rainbow Mode only, pointer-events: none) -->
     <div class="sparkle-field" id="sparkleField" aria-hidden="true"></div>
+
+    <!-- Concise Top Identity Bar -->
+    <div class="identity-bar">
+      <div class="container identity-inner">
+        <div class="identity-profile">
+          <span class="identity-name">Zara Zsembery</span>
+          <span class="identity-sep" aria-hidden="true">|</span>
+          <span class="identity-role">
+            QA Manager &amp; Automation Engineer — Playwright, TypeScript, CI/CD, API/SQL, Shift-Left QA
+          </span>
+        </div>
+        <nav class="identity-links" aria-label="Author links">
+          <a
+            href="https://www.linkedin.com/in/zarazsem"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="identity-link"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+              />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="https://github.com/zarya-zarina"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="identity-link"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="mailto:zarazsem@gmail.com" class="identity-link">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>Email</span>
+          </a>
+        </nav>
+      </div>
+    </div>
 
     <!-- Sticky Header -->
     <header class="site-header">
       <div class="container header-inner">
-        <a
-          href="#top"
-          class="brand"
-          id="mascotTrigger"
-          title="Click for extra holographic sparkles!"
-        >
-          <span class="mascot-badge" aria-hidden="true">
-            <!-- Custom Lisa Frank-inspired Rainbow Heart & Sparkles Emblem -->
-            <svg viewBox="0 0 72 72" width="46" height="46" fill="none">
+        <a href="#top" class="brand" id="mascotTrigger" title="Back to top">
+          <!-- Clean Professional Emblem -->
+          <span class="brand-emblem brand-emblem-pro" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+              <rect x="1" y="1" width="42" height="42" rx="11" fill="url(#proBadgeBg)" />
+              <rect
+                x="1.5"
+                y="1.5"
+                width="41"
+                height="41"
+                rx="10.5"
+                stroke="rgba(255,255,255,0.16)"
+              />
+              <path
+                d="M14 22.5L19.5 28L30.5 16.5"
+                stroke="#5eead4"
+                stroke-width="3.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <defs>
+                <linearGradient id="proBadgeBg" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0f766e" />
+                  <stop offset="100%" stop-color="#042f2e" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+
+          <!-- Lisa Frank-inspired Rainbow Heart Emblem (Rainbow Mode only) -->
+          <span class="brand-emblem brand-emblem-rainbow mascot-badge" aria-hidden="true">
+            <svg viewBox="0 0 72 72" width="44" height="44" fill="none">
               <defs>
                 <linearGradient id="lfBadgeBg" x1="4" y1="4" x2="68" y2="68" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ff2ea6" />
@@ -92,21 +183,16 @@
                   <stop offset="100%" stop-color="#00d9ff" />
                 </linearGradient>
               </defs>
-              <!-- Holographic Rainbow Tile -->
               <rect x="2" y="2" width="68" height="68" rx="20" fill="url(#lfBadgeBg)" />
-              <!-- Subtle Deep Glow Inset for Contrast -->
               <rect x="6" y="6" width="60" height="60" rx="16" fill="#1e073d" fill-opacity="0.22" />
-              <!-- Plump Classic Heart -->
               <path
                 d="M36 56.5C36 56.5 14.5 43.4 14.5 28.2C14.5 21 20.1 15.5 27.1 15.5C31.2 15.5 34.4 17.6 36 20.6C37.6 17.6 40.8 15.5 44.9 15.5C51.9 15.5 57.5 21 57.5 28.2C57.5 43.4 36 56.5 36 56.5Z"
                 fill="url(#lfHeartFill)"
               />
-              <!-- Inner Neon Gradient Heart -->
               <path
                 d="M36 50.8C36 50.8 19.8 40.7 19.8 29.1C19.8 23.9 23.8 20.1 28.6 20.1C31.8 20.1 34.4 21.8 36 24.4C37.6 21.8 40.2 20.1 43.4 20.1C48.2 20.1 52.2 23.9 52.2 29.1C52.2 40.7 36 50.8 36 50.8Z"
                 fill="url(#lfInnerHeart)"
               />
-              <!-- 90s Sticker Gloss Highlight -->
               <path
                 d="M24.5 28.5C24.5 25.3 26.8 23.2 29.8 23.2"
                 stroke="#ffffff"
@@ -114,12 +200,10 @@
                 stroke-linecap="round"
                 stroke-opacity="0.9"
               />
-              <!-- Center 4-Point Sparkle Star -->
               <path
                 d="M36 28.5L37.8 33.4L42.7 35.2L37.8 37L36 41.9L34.2 37L29.3 35.2L34.2 33.4Z"
                 fill="#fff8c4"
               />
-              <!-- Corner Mini Sparkles -->
               <path
                 d="M15 14L16.2 17.2L19.4 18.4L16.2 19.6L15 22.8L13.8 19.6L10.6 18.4L13.8 17.2Z"
                 fill="#ffffff"
@@ -130,16 +214,21 @@
               />
             </svg>
           </span>
+
           <span class="brand-copy">
-            <span class="brand-title">Playwright Rainbow HQ</span>
+            <span class="brand-title">
+              <span class="only-pro">Playwright QA Dashboard</span>
+              <span class="only-rainbow">Playwright Rainbow HQ</span>
+            </span>
             <span class="brand-sub">zarya-zarina / playwright-ts-portfolio</span>
           </span>
         </a>
 
         <div class="header-actions">
+          <!-- Sparkles Toggle (shown only in Rainbow Mode) -->
           <button
             type="button"
-            class="icon-pill"
+            class="icon-pill sparkle-only-btn"
             id="sparkleToggle"
             aria-pressed="true"
             title="Toggle ambient sparkles and star bursts"
@@ -148,30 +237,58 @@
             <span class="pill-label">Sparkles</span>
           </button>
 
+          <!-- Light / Dark Theme Toggle -->
           <button
             type="button"
             class="theme-toggle"
             id="themeToggle"
             aria-label="Toggle light and dark theme"
-            title="Switch between Pastel Day and Cosmic Blacklight themes"
+            title="Switch between light and dark themes"
           >
             <span class="theme-track">
               <span class="theme-thumb" aria-hidden="true"></span>
-              <span class="theme-option theme-light-label">☀️ Pastel</span>
-              <span class="theme-option theme-dark-label">🌙 Neon</span>
+              <span class="theme-option theme-light-label">
+                <span class="only-pro">Light</span>
+                <span class="only-rainbow">☀️ Pastel</span>
+              </span>
+              <span class="theme-option theme-dark-label">
+                <span class="only-pro">Dark</span>
+                <span class="only-rainbow">🌙 Neon</span>
+              </span>
             </span>
           </button>
 
-          <a
-            id="headerManualRunBtn"
-            class="btn-rainbow btn-sm"
-            href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/manual-run.yml"
-            target="_blank"
-            rel="noopener noreferrer"
+          <!-- Visual Style Toggle: Professional (default) <-> Rainbow HQ -->
+          <button
+            type="button"
+            class="style-toggle-btn"
+            id="styleToggle"
+            aria-pressed="false"
+            title="Switch to Lisa Frank-inspired Rainbow HQ mode"
           >
-            <span aria-hidden="true">⚡</span>
-            <span>Manual Run</span>
-          </a>
+            <span class="style-icon style-icon-rainbow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                <path
+                  d="M12 21s-7.5-4.7-9.6-9.1C.8 8.4 2.8 4.5 6.8 4.5c2.2 0 4 1.2 5.2 3 1.2-1.8 3-3 5.2-3 4 0 6 3.9 4.4 7.4C19.5 16.3 12 21 12 21z"
+                />
+              </svg>
+            </span>
+            <span class="style-icon style-icon-pro" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <span id="styleToggleLabel">Rainbow Mode</span>
+          </button>
         </div>
       </div>
     </header>
@@ -189,58 +306,82 @@
           </div>
 
           <h1 class="hero-title">
-            <span class="rainbow-text">Holographic QA</span>
-            <span>Command Center</span>
+            <span class="only-pro">
+              Playwright &amp; TypeScript
+              <span class="pro-accent">QA Automation Suite</span>
+            </span>
+            <span class="only-rainbow">
+              <span class="rainbow-text">Holographic QA</span>
+              <span>Command Center</span>
+            </span>
           </h1>
 
           <p class="hero-desc">
-            End-to-end UI, REST API, RBAC/IDOR security, hybrid API+UI, and network-mocking
-            automation built with <strong>Playwright</strong> &amp; <strong>TypeScript</strong>
-            against a self-hosted Docker Toolshop stack.
+            Production-style E2E UI, REST API, RBAC/IDOR security, hybrid API+UI, and
+            network-mocking test framework built with <strong>Playwright</strong> &amp;
+            <strong>TypeScript</strong> against a self-hosted Docker Toolshop stack across 5 browser
+            and API projects.
           </p>
 
+          <!-- Primary Hero CTAs: Immediately completable by external reviewers -->
           <div class="hero-cta-row">
             <a
-              id="heroManualRunBtn"
-              class="btn-rainbow"
-              href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/manual-run.yml"
+              id="repoLinkBtn"
+              class="btn-primary"
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span aria-hidden="true">⚡</span>
-              <span>Trigger Manual Run on GitHub</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"
+                />
+              </svg>
+              <span>View Source Code (GitHub)</span>
               <span class="btn-arrow" aria-hidden="true">↗</span>
             </a>
 
             <a
               id="htmlReportBtn"
-              class="btn-glass"
-              href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions"
+              class="btn-secondary"
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/nightly-regression.yml"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span aria-hidden="true">📊</span>
-              <span id="htmlReportBtnLabel">View CI Runs &amp; Reports</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span id="htmlReportBtnLabel">Open Latest HTML Test Report</span>
             </a>
 
             <a
-              id="repoLinkBtn"
-              class="btn-glass"
-              href="https://github.com/zarya-zarina/playwright-ts-portfolio"
+              id="readmeLinkBtn"
+              class="btn-secondary"
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio#readme"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span aria-hidden="true">💻</span>
-              <span>GitHub Repo</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <span>Read Architecture &amp; Test Strategy (README)</span>
             </a>
           </div>
         </div>
 
-        <!-- Animated Holographic Pass-Rate Ring -->
+        <!-- Pass-Rate Ring -->
         <div class="hero-gauge" aria-label="Overall pass rate">
           <div class="gauge-wrap">
             <svg class="gauge-svg" viewBox="0 0 180 180">
               <defs>
+                <linearGradient id="ringPro" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#059669" />
+                  <stop offset="100%" stop-color="#0d9488" />
+                </linearGradient>
                 <linearGradient id="ringRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#ff2ea6" />
                   <stop offset="25%" stop-color="#ff9900" />
@@ -250,14 +391,7 @@
                 </linearGradient>
               </defs>
               <circle class="gauge-track" cx="90" cy="90" r="74" />
-              <circle
-                class="gauge-progress"
-                id="gaugeProgress"
-                cx="90"
-                cy="90"
-                r="74"
-                stroke="url(#ringRainbow)"
-              />
+              <circle class="gauge-progress" id="gaugeProgress" cx="90" cy="90" r="74" />
             </svg>
             <div class="gauge-center">
               <div class="gauge-value" id="passRateValue">--%</div>
@@ -273,7 +407,12 @@
         <article class="kpi-card holo-card">
           <div class="kpi-head">
             <span class="kpi-label">Total Executions</span>
-            <span class="kpi-icon sticker-pink" aria-hidden="true">🌈</span>
+            <span class="kpi-icon sticker-pink" aria-hidden="true">
+              <span class="only-rainbow">🌈</span>
+              <svg class="only-pro" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
           </div>
           <div class="kpi-value" id="kpiTotal">--</div>
           <div class="kpi-sub" id="kpiBreakdown">Loading breakdown…</div>
@@ -282,7 +421,13 @@
         <article class="kpi-card holo-card">
           <div class="kpi-head">
             <span class="kpi-label">Unique Test Specs</span>
-            <span class="kpi-icon sticker-cyan" aria-hidden="true">💎</span>
+            <span class="kpi-icon sticker-cyan" aria-hidden="true">
+              <span class="only-rainbow">💎</span>
+              <svg class="only-pro" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </span>
           </div>
           <div class="kpi-value" id="kpiSpecs">--</div>
           <div class="kpi-sub" id="kpiSuites">Across -- suites &amp; -- tags</div>
@@ -290,8 +435,14 @@
 
         <article class="kpi-card holo-card">
           <div class="kpi-head">
-            <span class="kpi-label">Run Duration</span>
-            <span class="kpi-icon sticker-gold" aria-hidden="true">⚡</span>
+            <span class="kpi-label">Suite Runtime</span>
+            <span class="kpi-icon sticker-gold" aria-hidden="true">
+              <span class="only-rainbow">⚡</span>
+              <svg class="only-pro" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
           </div>
           <div class="kpi-value" id="kpiDuration">--</div>
           <div class="kpi-sub" id="kpiAvgDuration">Avg -- per execution</div>
@@ -300,20 +451,100 @@
         <article class="kpi-card holo-card">
           <div class="kpi-head">
             <span class="kpi-label">Target Matrix</span>
-            <span class="kpi-icon sticker-violet" aria-hidden="true">🦄</span>
+            <span class="kpi-icon sticker-violet" aria-hidden="true">
+              <span class="only-rainbow">🦄</span>
+              <svg class="only-pro" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </span>
           </div>
           <div class="kpi-value" id="kpiProjects">--</div>
           <div class="kpi-sub">API · Desktop · Mobile</div>
         </article>
       </section>
 
-      <!-- Two-Column Mid Section: Suite Health + Framework Sticker Board -->
+      <!-- Compact Test Strategy & CI Quality Gates Block -->
+      <section class="holo-card panel strategy-panel" aria-labelledby="strategyHeading">
+        <div class="panel-head strategy-head">
+          <div>
+            <h2 class="section-title" id="strategyHeading">Test Strategy &amp; CI Quality Gates</h2>
+            <p class="section-sub">
+              Risk-based pipeline split, deterministic execution policy, and runtime optimization verified in GitHub Actions.
+            </p>
+          </div>
+          <a
+            class="inline-doc-link"
+            href="https://github.com/zarya-zarina/playwright-ts-portfolio/blob/main/playwright.config.ts"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Inspect <code>playwright.config.ts</code> ↗
+          </a>
+        </div>
+
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <div class="strategy-kicker">CI Gate Split</div>
+            <h3>Smoke PR Gate vs. Nightly Regression</h3>
+            <ul class="strategy-list">
+              <li>
+                <strong>Smoke &amp; API Gate (Push / PR):</strong> Runs <code>tsc --noEmit</code>,
+                the full API + RBAC/IDOR security suite, and Chromium <code>@smoke</code> paths
+                (<strong>7s</strong> test runtime; ~3m 43s with fresh Docker boot).
+              </li>
+              <li>
+                <strong>Nightly Regression (06:00 UTC):</strong> Runs all 53 executions across 5
+                projects (<code>api</code>, <code>chromium</code>, <code>firefox</code>,
+                <code>webkit</code>, <code>mobile-chrome</code>) on <strong>2 parallel shards</strong>
+                and publishes the merged HTML report.
+              </li>
+            </ul>
+          </div>
+
+          <div class="strategy-card">
+            <div class="strategy-kicker">Flakiness &amp; Triage Policy</div>
+            <h3>Zero-Guesswork Retries &amp; Diagnostics</h3>
+            <ul class="strategy-list">
+              <li>
+                <strong>CI-Only Retries:</strong> <code>retries: 2</code> in CI (<code>0</code>
+                locally so regressions fail fast during authoring) with <code>forbidOnly: true</code>
+                to block accidental focused tests.
+              </li>
+              <li>
+                <strong>Deterministic Isolation:</strong> <code>workers: 1</code> per CI shard avoids
+                app-state contention; <code>trace: 'on-first-retry'</code> and
+                <code>screenshot: 'only-on-failure'</code> capture rich artifacts only when needed.
+              </li>
+            </ul>
+          </div>
+
+          <div class="strategy-card">
+            <div class="strategy-kicker">Speed &amp; Reliability Trade-Offs</div>
+            <h3>Docker Isolation, Auth Reuse &amp; Sharding</h3>
+            <ul class="strategy-list">
+              <li>
+                <strong>Self-Hosted Docker Stack:</strong> Trades ~3m container startup for zero
+                public-site rate limits, bot challenges, or shared-state collisions.
+              </li>
+              <li>
+                <strong>storageState + 2-Shard CI:</strong> Eliminates 44 redundant UI logins and
+                cuts CI Playwright test execution from <strong>58s unsharded → 37s sharded</strong>
+                (~36% faster, scaling linearly as suites grow).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Mid Section: Suite Health + Architecture & Rationale -->
       <section class="mid-grid">
         <article class="holo-card panel">
           <div class="panel-head">
             <div>
               <h2 class="section-title">Suite Health</h2>
-              <p class="section-sub">Every test suite in <code>tests/</code> with live pass bars.</p>
+              <p class="section-sub">Every test suite in <code>tests/</code> with live pass bars and source links.</p>
             </div>
           </div>
           <div class="suite-list" id="suiteList"></div>
@@ -322,12 +553,74 @@
         <article class="holo-card panel sticker-board-panel">
           <div class="panel-head">
             <div>
-              <h2 class="section-title">Framework Sticker Board</h2>
-              <p class="section-sub">Peel into how this Playwright TypeScript portfolio is engineered — click any sticker to view source.</p>
+              <h2 class="section-title">
+                <span class="only-pro">Framework Architecture &amp; Rationale</span>
+                <span class="only-rainbow">Framework Sticker Board</span>
+              </h2>
+              <p class="section-sub">
+                <span class="only-pro">Core engineering patterns, trade-offs, and direct links to source files.</span>
+                <span class="only-rainbow">Peel into how this Playwright TypeScript portfolio is engineered — click any sticker to view source.</span>
+              </p>
             </div>
           </div>
 
           <div class="arch-grid sticker-sheet">
+            <a
+              class="arch-card lf-sticker sticker-shape-tape sticker-theme-violet"
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio/tree/main/.github/actions/start-toolshop"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="washi-tape" aria-hidden="true"></span>
+              <span class="sticker-sheen" aria-hidden="true"></span>
+              <span class="arch-badge">DOCKER CI</span>
+              <h3>Self-Hosted Docker Stack</h3>
+              <p>Reusable composite action boots a freshly seeded Toolshop stack inside every CI job.</p>
+              <p class="arch-rationale">
+                <strong>Why:</strong> Eliminates third-party flakiness, rate limits, and shared-state collisions in CI.
+              </p>
+            </a>
+
+            <a
+              class="arch-card lf-sticker sticker-shape-gem sticker-theme-gold"
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio/blob/main/tests/api/auth-rbac.api.spec.ts"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="sticker-sheen" aria-hidden="true"></span>
+              <span class="sticker-decal decal-bolt" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="30" height="30">
+                  <path d="M20.5 3L8 20h8.5L14.5 33 28 15.5h-8.5z" fill="#9b4dff" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="arch-badge">RBAC &amp; IDOR</span>
+              <h3>Typed API &amp; Security Suite</h3>
+              <p>Typed <code>APIRequestContext</code> client verifying JWT auth, 401/403/200 roles, and cross-user isolation.</p>
+              <p class="arch-rationale">
+                <strong>Why:</strong> Validates authorization boundaries—critical for compliance-heavy domains.
+              </p>
+            </a>
+
+            <a
+              class="arch-card lf-sticker sticker-shape-shield sticker-theme-lime"
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio/blob/main/tests/setup/auth.setup.ts"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="sticker-sheen" aria-hidden="true"></span>
+              <span class="sticker-decal decal-sparkle" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="30" height="30">
+                  <path d="M18 3l3.8 11.2L33 18l-11.2 3.8L18 33l-3.8-11.2L3 18l11.2-3.8z" fill="#00b8ff" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="arch-badge">AUTH + SHARD</span>
+              <h3>storageState &amp; Sharding</h3>
+              <p>One-time setup auth shared across 4 browser projects, split across 2 CI shards with merged blob reports.</p>
+              <p class="arch-rationale">
+                <strong>Why:</strong> Cuts CI test execution from 58s unsharded to 37s sharded and avoids 44 redundant UI logins.
+              </p>
+            </a>
+
             <a
               class="arch-card lf-sticker sticker-shape-cloud sticker-theme-pink"
               href="https://github.com/zarya-zarina/playwright-ts-portfolio/tree/main/pages"
@@ -343,6 +636,9 @@
               <span class="arch-badge">POM</span>
               <h3>Page Object Model</h3>
               <p>Typed Login, Catalog, Product, Checkout &amp; Favorites page objects under <code>pages/</code>.</p>
+              <p class="arch-rationale">
+                <strong>Why:</strong> Isolates <code>data-test</code> selectors in one layer so UI updates don’t break 20 specs.
+              </p>
             </a>
 
             <a
@@ -357,61 +653,17 @@
                   <path d="M18 3l4.2 9.4L32 13.8l-7.4 6.7 2 9.8L18 25.4 9.4 30.3l2-9.8L4 13.8l9.8-1.4z" fill="#ff2ea6" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
                 </svg>
               </span>
-              <span class="arch-badge">DI</span>
-              <h3>Custom Fixtures</h3>
-              <p>Shared Playwright test fixtures wiring POMs &amp; the REST client via <code>base.fixture.ts</code>.</p>
-            </a>
-
-            <a
-              class="arch-card lf-sticker sticker-shape-gem sticker-theme-gold"
-              href="https://github.com/zarya-zarina/playwright-ts-portfolio/blob/main/utils/apiClient.ts"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="sticker-sheen" aria-hidden="true"></span>
-              <span class="sticker-decal decal-bolt" aria-hidden="true">
-                <svg viewBox="0 0 36 36" width="30" height="30">
-                  <path d="M20.5 3L8 20h8.5L14.5 33 28 15.5h-8.5z" fill="#9b4dff" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="arch-badge">API</span>
-              <h3>Typed API Client</h3>
-              <p>Strongly typed <code>APIRequestContext</code> wrapper powering RBAC, IDOR &amp; hybrid teardown.</p>
-            </a>
-
-            <a
-              class="arch-card lf-sticker sticker-shape-shield sticker-theme-lime"
-              href="https://github.com/zarya-zarina/playwright-ts-portfolio/blob/main/tests/setup/auth.setup.ts"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="sticker-sheen" aria-hidden="true"></span>
-              <span class="sticker-decal decal-sparkle" aria-hidden="true">
-                <svg viewBox="0 0 36 36" width="30" height="30">
-                  <path d="M18 3l3.8 11.2L33 18l-11.2 3.8L18 33l-3.8-11.2L3 18l11.2-3.8z" fill="#00b8ff" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="arch-badge">AUTH</span>
-              <h3>storageState Reuse</h3>
-              <p>One-time setup authentication shared cleanly across all authenticated browser projects.</p>
-            </a>
-
-            <a
-              class="arch-card lf-sticker sticker-shape-tape sticker-theme-violet"
-              href="https://github.com/zarya-zarina/playwright-ts-portfolio/tree/main/.github/actions/start-toolshop"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="washi-tape" aria-hidden="true"></span>
-              <span class="sticker-sheen" aria-hidden="true"></span>
-              <span class="arch-badge">CI</span>
-              <h3>Self-Hosted Docker CI</h3>
-              <p>Reusable composite action boots a freshly seeded Toolshop stack with zero rate limits.</p>
+              <span class="arch-badge">FIXTURES</span>
+              <h3>Custom Fixtures &amp; Hybrid Teardown</h3>
+              <p>Shared Playwright fixtures wiring POMs &amp; the REST client cleanly via <code>base.fixture.ts</code>.</p>
+              <p class="arch-rationale">
+                <strong>Why:</strong> Removes setup boilerplate and guarantees deterministic API cleanup in hybrid tests.
+              </p>
             </a>
 
             <a
               class="arch-card lf-sticker sticker-shape-bumper sticker-theme-coral"
-              href="https://github.com/zarya-zarina/playwright-ts-portfolio/blob/main/.github/workflows/nightly-regression.yml"
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio/blob/main/tests/ui/network-mocking.spec.ts"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -421,20 +673,23 @@
                   <path d="M18 3l3 6.2 6.8-1.4-1.4 6.8L33 18l-6.6 3.4 1.4 6.8-6.8-1.4L18 33l-3-6.2-6.8 1.4 1.4-6.8L3 18l6.6-3.4-1.4-6.8 6.8 1.4z" fill="#00f5d4" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
                 </svg>
               </span>
-              <span class="arch-badge">SHARD</span>
-              <h3>Sharded Nightly Runs</h3>
-              <p>Parallel browser shards merge blob reports into one live HTML report &amp; dashboard.</p>
+              <span class="arch-badge">MOCKING</span>
+              <h3>Network Mocking &amp; Fault Injection</h3>
+              <p>Uses <code>page.route()</code> to verify empty states and graceful HTTP 500 error recovery.</p>
+              <p class="arch-rationale">
+                <strong>Why:</strong> Tests UI resilience under backend failures without destabilizing live services.
+              </p>
             </a>
           </div>
         </article>
       </section>
 
-      <!-- Cross-Browser & API Matrix (directly above Spec Explorer so project filters sit next to the table) -->
+      <!-- Cross-Browser & API Matrix -->
       <section class="section-block">
         <div class="section-head">
           <div>
             <h2 class="section-title">Cross-Browser &amp; API Matrix</h2>
-            <p class="section-sub">Click any target card to filter the spec explorer below.</p>
+            <p class="section-sub">Click any target project to filter the spec explorer below.</p>
           </div>
           <button type="button" class="btn-clear-filter hidden" id="clearProjectBtn">
             Clear project filter ×
@@ -453,7 +708,10 @@
 
           <div class="explorer-controls">
             <label class="search-wrap" aria-label="Search test specs">
-              <span class="search-icon" aria-hidden="true">🔍</span>
+              <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
               <input
                 type="search"
                 id="searchInput"
@@ -472,7 +730,7 @@
           </div>
         </div>
 
-        <!-- Sticker Tag Filters -->
+        <!-- Tag Filters -->
         <div class="tag-bar" id="tagBar" role="group" aria-label="Filter by tag"></div>
 
         <!-- Executions Table -->
@@ -492,47 +750,87 @@
         </div>
 
         <div class="empty-state hidden" id="emptyState">
-          <div class="empty-emoji" aria-hidden="true">🦄</div>
-          <h3>No specs match those rainbow filters!</h3>
-          <p>Try clearing your search or picking a different tag or browser project.</p>
-          <button type="button" class="btn-rainbow btn-sm" id="resetFiltersBtn">
+          <div class="empty-emoji only-rainbow" aria-hidden="true">🦄</div>
+          <h3>No matching specs found</h3>
+          <p>Try clearing your search query or choosing a different tag or browser project.</p>
+          <button type="button" class="btn-primary btn-sm" id="resetFiltersBtn">
             Reset all filters
           </button>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer with Identity Bar & Workflow Links -->
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-meta">
-          <strong class="rainbow-text">Playwright Rainbow HQ</strong>
-          <span class="sep" aria-hidden="true">·</span>
-          <span id="footerUpdated">Last updated: --</span>
-          <span class="sep" aria-hidden="true">·</span>
-          <span id="footerCommit">Branch: main</span>
+      <div class="container footer-stack">
+        <div class="footer-identity">
+          <div class="identity-profile">
+            <strong class="footer-author">Zara Zsembery</strong>
+            <span class="sep" aria-hidden="true">—</span>
+            <span class="footer-positioning">
+              QA Manager &amp; Automation Engineer — Playwright, TypeScript, CI/CD, API/SQL, Shift-Left QA
+            </span>
+          </div>
+          <nav class="identity-links" aria-label="Footer profile links">
+            <a
+              href="https://www.linkedin.com/in/zarazsem"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="identity-link"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href="https://github.com/zarya-zarina"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="identity-link"
+            >
+              GitHub ↗
+            </a>
+            <a href="mailto:zarazsem@gmail.com" class="identity-link">
+              zarazsem@gmail.com
+            </a>
+          </nav>
         </div>
 
-        <nav class="footer-links" aria-label="GitHub Actions workflows">
-          <a
-            href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/smoke.yml"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Smoke &amp; API Gate</a
-          >
-          <a
-            href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/nightly-regression.yml"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Nightly Regression</a
-          >
-          <a
-            href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/manual-run.yml"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Manual Test Run</a
-          >
-        </nav>
+        <div class="footer-inner">
+          <div class="footer-meta">
+            <strong class="only-pro">Playwright QA Dashboard</strong>
+            <strong class="only-rainbow rainbow-text">Playwright Rainbow HQ</strong>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="footerUpdated">Last updated: --</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="footerCommit">Branch: main</span>
+          </div>
+
+          <nav class="footer-links" aria-label="GitHub Actions workflows and documentation">
+            <a
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio#readme"
+              target="_blank"
+              rel="noopener noreferrer"
+              >README</a
+            >
+            <a
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/smoke.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Smoke &amp; API Gate</a
+            >
+            <a
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/nightly-regression.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Nightly Regression</a
+            >
+            <a
+              href="https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/manual-run.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Manual Run Workflow</a
+            >
+          </nav>
+        </div>
       </div>
     </footer>
 

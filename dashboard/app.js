@@ -1,4 +1,4 @@
-/* Playwright Rainbow HQ — Interactive Dashboard Logic */
+/* Playwright QA Automation Dashboard — Dual-Style Interactive Logic */
 
 const state = {
   data: null,
@@ -8,12 +8,12 @@ const state = {
   searchQuery: '',
 };
 
-const PROJECT_ICONS = {
-  api: { emoji: '⚡', cls: 'sticker-gold' },
-  chromium: { emoji: '🌐', cls: 'sticker-cyan' },
-  firefox: { emoji: '🦊', cls: 'sticker-orange' },
-  webkit: { emoji: '🧭', cls: 'sticker-violet' },
-  'mobile-chrome': { emoji: '📱', cls: 'sticker-pink' },
+const PROJECT_META = {
+  api: { code: 'API', emoji: '⚡', cls: 'sticker-gold' },
+  chromium: { code: 'CR', emoji: '🌐', cls: 'sticker-cyan' },
+  firefox: { code: 'FF', emoji: '🦊', cls: 'sticker-orange' },
+  webkit: { code: 'WK', emoji: '🧭', cls: 'sticker-violet' },
+  'mobile-chrome': { code: 'MOB', emoji: '📱', cls: 'sticker-pink' },
 };
 
 const TAG_CLASS_MAP = {
@@ -29,6 +29,16 @@ const TAG_CLASS_MAP = {
 };
 
 const BURST_COLORS = ['#ff2ea6', '#ff9900', '#ffe600', '#00e5a0', '#00d4ff', '#b24bff'];
+
+const FAVICON_PRO =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='pg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%23042f2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23pg)'/%3E%3Cpath d='M19 33l9 9 18-20' fill='none' stroke='%235eead4' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+
+const FAVICON_RAINBOW =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff2ea6'/%3E%3Cstop offset='35%25' stop-color='%23ff9900'/%3E%3Cstop offset='68%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%239b4dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 50S13 38.2 13 24.5C13 18 18.1 13 24.4 13c3.6 0 6.5 1.8 7.6 4.4 1.1-2.6 4-4.4 7.6-4.4C45.9 13 51 18 51 24.5 51 38.2 32 50 32 50z' fill='%23fff'/%3E%3C/svg%3E";
+
+function isRainbowMode() {
+  return document.documentElement.getAttribute('data-style') === 'rainbow';
+}
 
 function formatDuration(ms) {
   const n = Number(ms) || 0;
@@ -59,18 +69,55 @@ function formatDate(iso) {
   }).format(d);
 }
 
-/* Theme & Sparkles Controls */
-function initThemeAndSparkles() {
+/* Style (Professional <-> Rainbow), Theme (Light/Dark), and Sparkles Controls */
+function initStyleThemeAndSparkles() {
   const html = document.documentElement;
+  const styleBtn = document.getElementById('styleToggle');
+  const styleLabel = document.getElementById('styleToggleLabel');
   const themeBtn = document.getElementById('themeToggle');
   const sparkleBtn = document.getElementById('sparkleToggle');
   const mascot = document.getElementById('mascotTrigger');
+  const favicon = document.getElementById('faviconLink');
+
+  function syncStyleUI() {
+    const rainbow = isRainbowMode();
+    styleBtn.setAttribute('aria-pressed', String(rainbow));
+    styleLabel.textContent = rainbow ? 'Business Mode' : 'Rainbow Mode';
+    styleBtn.title = rainbow
+      ? 'Switch back to Business Mode view'
+      : 'Switch to Lisa Frank-inspired Rainbow HQ mode';
+    document.title = rainbow
+      ? 'Playwright Rainbow HQ · Zara Zsembery QA Dashboard'
+      : 'Zara Zsembery · Playwright QA Automation Dashboard';
+    if (favicon) {
+      favicon.href = rainbow ? FAVICON_RAINBOW : FAVICON_PRO;
+    }
+    if (mascot) {
+      mascot.title = rainbow ? 'Click for extra holographic sparkles!' : 'Back to top';
+    }
+  }
 
   function syncSparkleBtn() {
     const on = html.getAttribute('data-sparkles') !== 'off';
     sparkleBtn.setAttribute('aria-pressed', String(on));
     sparkleBtn.querySelector('.pill-label').textContent = on ? 'Sparkles On' : 'Sparkles Off';
   }
+
+  styleBtn.addEventListener('click', (e) => {
+    const next = isRainbowMode() ? 'professional' : 'rainbow';
+    html.setAttribute('data-style', next);
+    try {
+      localStorage.setItem('qa-dashboard-style', next);
+    } catch (_) {}
+    syncStyleUI();
+    if (state.data) {
+      renderProjects(state.data);
+      renderSpecTable();
+    }
+    if (next === 'rainbow') {
+      spawnSparkleBurst(e.clientX || window.innerWidth - 100, e.clientY || 64, 14);
+    }
+  });
 
   themeBtn.addEventListener('click', (e) => {
     const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -79,7 +126,7 @@ function initThemeAndSparkles() {
     try {
       localStorage.setItem('lf-qa-theme', next);
     } catch (_) {}
-    spawnSparkleBurst(e.clientX || window.innerWidth - 160, e.clientY || 40);
+    spawnSparkleBurst(e.clientX || window.innerWidth - 160, e.clientY || 64);
   });
 
   sparkleBtn.addEventListener('click', (e) => {
@@ -99,17 +146,11 @@ function initThemeAndSparkles() {
     spawnSparkleBurst(e.clientX, e.clientY, 12);
   });
 
-  for (const id of ['heroManualRunBtn', 'headerManualRunBtn']) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('click', (e) => spawnSparkleBurst(e.clientX, e.clientY, 10));
-    }
-  }
-
   document.querySelectorAll('.lf-sticker').forEach((sticker) => {
     sticker.addEventListener('click', (e) => spawnSparkleBurst(e.clientX, e.clientY, 8));
   });
 
+  syncStyleUI();
   syncSparkleBtn();
   populateAmbientSparkles();
   initSparkleCursorTrail();
@@ -159,6 +200,7 @@ function initSparkleCursorTrail() {
   window.addEventListener(
     'pointermove',
     (e) => {
+      if (!isRainbowMode()) return;
       if (document.documentElement.getAttribute('data-sparkles') === 'off') return;
       const now = performance.now();
       if (now - lastSpawn < 55) return;
@@ -182,6 +224,7 @@ function initSparkleCursorTrail() {
 }
 
 function spawnSparkleBurst(x, y, count = 12) {
+  if (!isRainbowMode()) return;
   if (document.documentElement.getAttribute('data-sparkles') === 'off') return;
   if (!x && !y) return;
 
@@ -210,23 +253,21 @@ function spawnSparkleBurst(x, y, count = 12) {
 function renderHeroAndKpis(data) {
   const { meta, summary, projects } = data;
 
-  // Links
-  if (meta.manualRunUrl) {
-    document.getElementById('heroManualRunBtn').href = meta.manualRunUrl;
-    document.getElementById('headerManualRunBtn').href = meta.manualRunUrl;
-  }
   if (meta.repoUrl) {
     document.getElementById('repoLinkBtn').href = meta.repoUrl;
+    document.getElementById('readmeLinkBtn').href = `${meta.repoUrl}#readme`;
   }
 
   const reportBtn = document.getElementById('htmlReportBtn');
   const reportLabel = document.getElementById('htmlReportBtnLabel');
   if (meta.reportUrl) {
     reportBtn.href = meta.reportUrl;
-    reportLabel.textContent = 'Open Playwright HTML Report';
+    reportLabel.textContent = 'Open Latest HTML Test Report';
+    reportBtn.title = 'Open the merged Playwright HTML report published by Nightly Regression';
   } else {
-    reportBtn.href = meta.runUrl || `${meta.repoUrl}/actions`;
-    reportLabel.textContent = 'View CI Runs & Reports';
+    reportBtn.href = meta.nightlyUrl || meta.runUrl || `${meta.repoUrl}/actions`;
+    reportLabel.textContent = 'Open Latest HTML Test Report';
+    reportBtn.title = 'View latest Nightly Regression HTML report artifact on GitHub Actions';
   }
 
   // Status badge
@@ -240,7 +281,7 @@ function renderHeroAndKpis(data) {
   } else if (meta.mode === 'live') {
     modeBadgeText.textContent = 'Live CI · All Suites Passing';
   } else {
-    modeBadgeText.textContent = 'Baseline Snapshot · Ready for CI';
+    modeBadgeText.textContent = 'Baseline Snapshot · All Suites Passing';
   }
 
   document.getElementById('workflowChip').textContent = meta.workflow || 'Playwright CI';
@@ -287,12 +328,14 @@ function renderProjects(data) {
   const grid = document.getElementById('projectGrid');
   const clearBtn = document.getElementById('clearProjectBtn');
   clearBtn.classList.toggle('hidden', state.selectedProject === 'all');
+  const rainbow = isRainbowMode();
 
   grid.innerHTML = data.projects
     .map((proj) => {
-      const iconMeta = PROJECT_ICONS[proj.id] || { emoji: '✨', cls: 'sticker-violet' };
+      const meta = PROJECT_META[proj.id] || { code: 'TEST', emoji: '✨', cls: 'sticker-violet' };
       const rate = proj.total ? Math.round(((proj.passed + proj.flaky) / proj.total) * 100) : 0;
       const isActive = state.selectedProject === proj.id;
+      const badgeContent = rainbow ? meta.emoji : meta.code;
       return `
         <button
           type="button"
@@ -301,7 +344,7 @@ function renderProjects(data) {
           aria-pressed="${isActive}"
         >
           <div class="project-top">
-            <span class="project-badge ${iconMeta.cls}" aria-hidden="true">${iconMeta.emoji}</span>
+            <span class="project-badge ${meta.cls}" aria-hidden="true">${badgeContent}</span>
             <span class="project-rate ${proj.failed ? 'has-fail' : ''}">${rate}%</span>
           </div>
           <div class="project-name">${escapeHtml(proj.label)}</div>
@@ -390,6 +433,7 @@ function renderSpecTable() {
   const countEl = document.getElementById('explorerCount');
   const query = state.searchQuery.trim().toLowerCase();
   const repoUrl = state.data.meta.repoUrl;
+  const rainbow = isRainbowMode();
 
   const filtered = state.data.executions.filter((exec) => {
     if (state.selectedProject !== 'all' && exec.project !== state.selectedProject) return false;
@@ -423,14 +467,14 @@ function renderSpecTable() {
   const statusIcons = {
     passed: '✓',
     failed: '✕',
-    flaky: '⚡',
+    flaky: '!',
     skipped: '○',
   };
 
   tbody.innerHTML = filtered
     .map((exec) => {
       const fileUrl = `${repoUrl}/blob/main/${exec.file}`;
-      const projMeta = PROJECT_ICONS[exec.project] || { emoji: '✨' };
+      const projMeta = PROJECT_META[exec.project] || { code: 'TEST', emoji: '✨' };
       const tagsHtml = exec.tags
         .map((tag) => {
           const cls = TAG_CLASS_MAP[tag] || 'tag-default';
@@ -439,6 +483,7 @@ function renderSpecTable() {
         .join('');
 
       const retryNote = exec.retries > 0 ? ` · ${exec.retries} retry` : '';
+      const projPrefix = rainbow ? `<span aria-hidden="true">${projMeta.emoji}</span>` : '';
 
       return `
         <tr>
@@ -457,7 +502,7 @@ function renderSpecTable() {
           </td>
           <td>
             <span class="proj-pill">
-              <span aria-hidden="true">${projMeta.emoji}</span>
+              ${projPrefix}
               <span>${escapeHtml(exec.project)}</span>
             </span>
           </td>
@@ -507,7 +552,7 @@ function initFilters() {
 }
 
 async function bootstrap() {
-  initThemeAndSparkles();
+  initStyleThemeAndSparkles();
   initFilters();
 
   try {
