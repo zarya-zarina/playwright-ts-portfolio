@@ -1,0 +1,105 @@
+name: Manual Test Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Test suite to run'
+        required: true
+        default: 'smoke'
+        type: choice
+        options:
+          - smoke
+          - regression
+          - api
+          - security
+          - all
+      browser:
+        description: 'Browser project (ignored for api/security suites)'
+        required: true
+        default: 'chromium'
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
+          - mobile-chrome
+          - all
+
+env:
+  BASE_URL: http://localhost:4200
+  API_BASE_URL: http://localhost:8091
+  CUSTOMER_PASSWORD: ${{ secrets.CUSTOMER_PASSWORD }}
+  ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+  CUSTOMER2_PASSWORD: ${{ secrets.CUSTOMER2_PASSWORD }}
+
+jobs:
+  manual:
+    name: Manual Run (${{ inputs.suite }} / ${{ inputs.browser }})
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    env:
+      SUITE: ${{ inputs.suite }}
+      BROWSER: ${{ inputs.browser }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Start Toolshop app (Docker)
+        uses: ./.github/actions/start-toolshop
+        with:
+          start-ui: ${{ inputs.suite != 'api' && inputs.suite != 'security' }}
+
+      - name: Install required browser(s)
+        if: inputs.suite != 'api' && inputs.suite != 'security'
+        run: |
+          if [ "$BROWSER" = "all" ]; then
+            npx playwright install --with-deps
+          elif [ "$BROWSER" = "mobile-chrome" ]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install --with-deps "$BROWSER"
+          fi
+
+      - name: Run selected Playwright suite
+        run: |
+          case "$SUITE" in
+            api)
+              npx playwright test --project=api
+              ;;
+            security)
+              npx playwright test --project=api --grep @security
+              ;;
+            smoke|regression)
+              if [ "$BROWSER" = "all" ]; then
+                npx playwright test --grep "@$SUITE"
+              else
+                npx playwright test --project="$BROWSER" --grep "@$SUITE"
+              fi
+              ;;
+            all)
+              if [ "$BROWSER" = "all" ]; then
+                npx playwright test
+              else
+                npx playwright test --project=api --project="$BROWSER"
+              fi
+              ;;
+          esac
+
+      - name: Upload Playwright HTML report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-manual-${{ inputs.suite }}-${{ inputs.browser }}
+          path: playwright-report/
+          retention-days: 30
