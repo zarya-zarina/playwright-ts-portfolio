@@ -13,7 +13,6 @@
       "@config/*": ["./config/*"],
       "@pages/*": ["./pages/*"],
       "@fixtures/*": ["./fixtures/*"],
-      "@test-data/*": ["./test-data/*"],
       "@utils/*": ["./utils/*"]
     }
   },
@@ -23,7 +22,6 @@
     "tests/**/*.ts",
     "pages/**/*.ts",
     "fixtures/**/*.ts",
-    "test-data/**/*.ts",
     "utils/**/*.ts"
   ]
 }
