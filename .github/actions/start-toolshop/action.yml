@@ -1,0 +1,114 @@
+name: Start Practice Software Testing App
+description: Clones testsmith-io/practice-software-testing and boots the Toolshop Docker stack for CI tests.
+
+inputs:
+  sprint:
+    description: Toolshop sprint version to run
+    required: false
+    default: sprint5
+  start-ui:
+    description: Whether to start and wait for the Angular UI container (set false for API-only runs)
+    required: false
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: Clone Practice Software Testing app
+      shell: bash
+      run: |
+        rm -rf .toolshop
+        git clone --depth 1 https://github.com/testsmith-io/practice-software-testing.git .toolshop
+
+    - name: Start Toolshop Docker containers
+      shell: bash
+      working-directory: .toolshop
+      env:
+        SPRINT: ${{ inputs.sprint }}
+        DISABLE_LOGGING: 'true'
+      run: |
+        SERVICES="mariadb laravel-api web"
+        if [ "${{ inputs.start-ui }}" = "true" ]; then
+          SERVICES="$SERVICES angular-ui"
+        fi
+        docker compose -f docker-compose.yml up -d --force-recreate $SERVICES
+
+    - name: Install Laravel Composer dependencies
+      shell: bash
+      working-directory: .toolshop
+      env:
+        SPRINT: ${{ inputs.sprint }}
+        DISABLE_LOGGING: 'true'
+      run: |
+        docker compose -f docker-compose.yml exec -T -u root laravel-api sh -c \
+          "composer install --no-dev --optimize-autoloader --ignore-platform-req=ext-ffi && chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache && chmod -R 775 /var/www/storage /var/www/bootstrap/cache"
+
+    - name: Wait for MariaDB and seed database
+      shell: bash
+      working-directory: .toolshop
+      env:
+        SPRINT: ${{ inputs.sprint }}
+        DISABLE_LOGGING: 'true'
+      run: |
+        echo "Waiting for MariaDB..."
+        ready=false
+        for i in $(seq 1 30); do
+          if docker compose -f docker-compose.yml exec -T mariadb mysqladmin ping -h localhost -u root -proot --silent 2>/dev/null; then
+            echo "MariaDB is ready!"
+            ready=true
+            break
+          fi
+          echo "Attempt $i/30 - MariaDB not ready yet, waiting 2s..."
+          sleep 2
+        done
+
+        if [ "$ready" != "true" ]; then
+          echo "MariaDB failed to become ready within 60 seconds."
+          docker compose -f docker-compose.yml logs mariadb
+          exit 1
+        fi
+
+        docker compose -f docker-compose.yml exec -T laravel-api php artisan migrate:fresh --seed --force
+
+    - name: Wait for Laravel API to be ready
+      shell: bash
+      working-directory: .toolshop
+      env:
+        SPRINT: ${{ inputs.sprint }}
+        DISABLE_LOGGING: 'true'
+      run: |
+        echo "Waiting for Toolshop API on http://localhost:8091/status..."
+        for i in $(seq 1 30); do
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8091/status)" = "200" ]; then
+            echo "Toolshop API is ready!"
+            exit 0
+          fi
+          echo "Attempt $i/30 - API not ready yet, waiting 2s..."
+          sleep 2
+        done
+
+        echo "Toolshop API failed to become ready within 60 seconds."
+        docker compose -f docker-compose.yml logs laravel-api web
+        exit 1
+
+    - name: Wait for Angular UI to be ready
+      if: inputs.start-ui == 'true'
+      shell: bash
+      working-directory: .toolshop
+      env:
+        SPRINT: ${{ inputs.sprint }}
+        DISABLE_LOGGING: 'true'
+      run: |
+        echo "Waiting for Toolshop Angular UI on http://localhost:4200..."
+        for i in $(seq 1 60); do
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4200)" = "200" ]; then
+            echo "Toolshop Angular UI is ready!"
+            exit 0
+          fi
+          echo "Attempt $i/60 - Angular UI not ready yet, waiting 5s..."
+          sleep 5
+        done
+
+        echo "Toolshop Angular UI failed to start within 5 minutes."
+        docker compose -f docker-compose.yml logs angular-ui
+        exit 1

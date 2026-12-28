@@ -38,6 +38,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
+  BASE_URL: http://localhost:4200
+  API_BASE_URL: http://localhost:8091
   CUSTOMER_PASSWORD: ${{ secrets.CUSTOMER_PASSWORD }}
   ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
   CUSTOMER2_PASSWORD: ${{ secrets.CUSTOMER2_PASSWORD }}
@@ -64,6 +66,9 @@ jobs:
 
       - name: TypeScript typecheck
         run: npm run typecheck
+
+      - name: Start Toolshop app (Docker)
+        uses: ./.github/actions/start-toolshop
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
@@ -105,6 +110,9 @@ jobs:
 
       - name: TypeScript typecheck
         run: npm run typecheck
+
+      - name: Start Toolshop app (Docker)
+        uses: ./.github/actions/start-toolshop
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
@@ -177,6 +185,11 @@ jobs:
 
       - name: TypeScript typecheck
         run: npm run typecheck
+
+      - name: Start Toolshop app (Docker)
+        uses: ./.github/actions/start-toolshop
+        with:
+          start-ui: ${{ inputs.suite != 'api' && inputs.suite != 'security' }}
 
       - name: Install required browser(s)
         if: inputs.suite != 'api' && inputs.suite != 'security'
