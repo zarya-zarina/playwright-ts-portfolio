@@ -1,0 +1,998 @@
+{
+  "meta": {
+    "repoUrl": "https://github.com/zarya-zarina/playwright-ts-portfolio",
+    "manualRunUrl": "https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/manual-run.yml",
+    "smokeUrl": "https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/smoke.yml",
+    "nightlyUrl": "https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/nightly-regression.yml",
+    "reportUrl": null,
+    "mode": "snapshot",
+    "generatedAt": "2026-12-28T18:07:07.449Z",
+    "workflow": "Nightly Regression (Baseline Snapshot)",
+    "branch": "main",
+    "commit": "",
+    "commitUrl": null,
+    "runUrl": "https://github.com/zarya-zarina/playwright-ts-portfolio/actions"
+  },
+  "summary": {
+    "total": 53,
+    "passed": 53,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "passRate": 100,
+    "totalDurationMs": 48200,
+    "avgDurationMs": 2318,
+    "uniqueSpecs": 20,
+    "suiteCount": 7,
+    "tagCount": 9
+  },
+  "projects": [
+    {
+      "id": "api",
+      "label": "API & Security",
+      "kind": "api",
+      "icon": "bolt",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 5339
+    },
+    {
+      "id": "chromium",
+      "label": "Chromium",
+      "kind": "browser",
+      "icon": "chromium",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 25881
+    },
+    {
+      "id": "firefox",
+      "label": "Firefox",
+      "kind": "browser",
+      "icon": "firefox",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 30501
+    },
+    {
+      "id": "webkit",
+      "label": "WebKit",
+      "kind": "browser",
+      "icon": "webkit",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 32371
+    },
+    {
+      "id": "mobile-chrome",
+      "label": "Mobile Chrome",
+      "kind": "mobile",
+      "icon": "mobile",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 28741
+    }
+  ],
+  "suites": [
+    {
+      "name": "Authentication, RBAC & Data Isolation API",
+      "file": "tests/api/auth-rbac.api.spec.ts",
+      "specCount": 5,
+      "tags": [
+        "@api",
+        "@regression",
+        "@security",
+        "@smoke"
+      ],
+      "projects": [
+        "api"
+      ],
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 2313
+    },
+    {
+      "name": "Products & Cart API",
+      "file": "tests/api/products.api.spec.ts",
+      "specCount": 4,
+      "tags": [
+        "@api",
+        "@regression",
+        "@smoke"
+      ],
+      "projects": [
+        "api"
+      ],
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 3026
+    },
+    {
+      "name": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "specCount": 4,
+      "tags": [
+        "@catalog",
+        "@regression",
+        "@smoke"
+      ],
+      "projects": [
+        "chromium",
+        "firefox",
+        "webkit",
+        "mobile-chrome"
+      ],
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 38576
+    },
+    {
+      "name": "Checkout Flow",
+      "file": "tests/ui/checkout.spec.ts",
+      "specCount": 1,
+      "tags": [
+        "@checkout",
+        "@regression",
+        "@smoke"
+      ],
+      "projects": [
+        "chromium",
+        "firefox",
+        "webkit",
+        "mobile-chrome"
+      ],
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 19818
+    },
+    {
+      "name": "Hybrid API Setup & UI Verification",
+      "file": "tests/ui/favorites-hybrid.spec.ts",
+      "specCount": 1,
+      "tags": [
+        "@hybrid",
+        "@regression",
+        "@smoke"
+      ],
+      "projects": [
+        "chromium",
+        "firefox",
+        "webkit",
+        "mobile-chrome"
+      ],
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 8430
+    },
+    {
+      "name": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "specCount": 3,
+      "tags": [
+        "@auth",
+        "@regression",
+        "@smoke"
+      ],
+      "projects": [
+        "chromium",
+        "firefox",
+        "webkit",
+        "mobile-chrome"
+      ],
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 30506
+    },
+    {
+      "name": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "specCount": 2,
+      "tags": [
+        "@mock",
+        "@regression"
+      ],
+      "projects": [
+        "chromium",
+        "firefox",
+        "webkit",
+        "mobile-chrome"
+      ],
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 20164
+    }
+  ],
+  "tags": [
+    {
+      "name": "@regression",
+      "count": 53
+    },
+    {
+      "name": "@smoke",
+      "count": 23
+    },
+    {
+      "name": "@catalog",
+      "count": 16
+    },
+    {
+      "name": "@auth",
+      "count": 12
+    },
+    {
+      "name": "@api",
+      "count": 9
+    },
+    {
+      "name": "@mock",
+      "count": 8
+    },
+    {
+      "name": "@security",
+      "count": 5
+    },
+    {
+      "name": "@checkout",
+      "count": 4
+    },
+    {
+      "name": "@hybrid",
+      "count": 4
+    }
+  ],
+  "executions": [
+    {
+      "title": "POST /users/login issues a bearer JWT for valid credentials",
+      "suite": "Authentication, RBAC & Data Isolation API",
+      "file": "tests/api/auth-rbac.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 584,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@api",
+        "@security"
+      ]
+    },
+    {
+      "title": "POST /users/login rejects invalid credentials with 401",
+      "suite": "Authentication, RBAC & Data Isolation API",
+      "file": "tests/api/auth-rbac.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 612,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@api",
+        "@security"
+      ]
+    },
+    {
+      "title": "GET /users/me requires authentication and returns the signed-in profile",
+      "suite": "Authentication, RBAC & Data Isolation API",
+      "file": "tests/api/auth-rbac.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 538,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@api",
+        "@security"
+      ]
+    },
+    {
+      "title": "GET /users enforces role-based access control (401 unauth, 403 customer, 200 admin)",
+      "suite": "Authentication, RBAC & Data Isolation API",
+      "file": "tests/api/auth-rbac.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 319,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@api",
+        "@security"
+      ]
+    },
+    {
+      "title": "prevents cross-user access to another customer’s invoices (IDOR protection)",
+      "suite": "Authentication, RBAC & Data Isolation API",
+      "file": "tests/api/auth-rbac.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 260,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@api",
+        "@security"
+      ]
+    },
+    {
+      "title": "GET /products returns paginated catalog with valid product schema",
+      "suite": "Products & Cart API",
+      "file": "tests/api/products.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 758,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@api"
+      ]
+    },
+    {
+      "title": "GET /products/search filters products by query string",
+      "suite": "Products & Cart API",
+      "file": "tests/api/products.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 583,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@api"
+      ]
+    },
+    {
+      "title": "GET /products/:id returns 404 for a nonexistent product",
+      "suite": "Products & Cart API",
+      "file": "tests/api/products.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 814,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@api"
+      ]
+    },
+    {
+      "title": "supports full cart CRUD lifecycle with API teardown",
+      "suite": "Products & Cart API",
+      "file": "tests/api/products.api.spec.ts",
+      "project": "api",
+      "status": "passed",
+      "durationMs": 871,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@api"
+      ]
+    },
+    {
+      "title": "displays products with names and prices on the home page",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 2037,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "displays products with names and prices on the home page",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2457,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "displays products with names and prices on the home page",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2627,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "displays products with names and prices on the home page",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2297,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "allows searching for a product and resetting the search",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 2181,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "allows searching for a product and resetting the search",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2601,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "allows searching for a product and resetting the search",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2771,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "allows searching for a product and resetting the search",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2441,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "sorts products by price low to high",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1774,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "sorts products by price low to high",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2194,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "sorts products by price low to high",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2364,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "sorts products by price low to high",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2034,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "navigates to product details page from the catalog",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 2382,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "navigates to product details page from the catalog",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2802,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "navigates to product details page from the catalog",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2972,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "navigates to product details page from the catalog",
+      "suite": "Product Catalog",
+      "file": "tests/ui/catalog.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2642,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@catalog"
+      ]
+    },
+    {
+      "title": "customer can add a product to cart and complete checkout",
+      "suite": "Checkout Flow",
+      "file": "tests/ui/checkout.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 4637,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@checkout"
+      ]
+    },
+    {
+      "title": "customer can add a product to cart and complete checkout",
+      "suite": "Checkout Flow",
+      "file": "tests/ui/checkout.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 5057,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@checkout"
+      ]
+    },
+    {
+      "title": "customer can add a product to cart and complete checkout",
+      "suite": "Checkout Flow",
+      "file": "tests/ui/checkout.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 5227,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@checkout"
+      ]
+    },
+    {
+      "title": "customer can add a product to cart and complete checkout",
+      "suite": "Checkout Flow",
+      "file": "tests/ui/checkout.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 4897,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@checkout"
+      ]
+    },
+    {
+      "title": "seeds a favorite via API, verifies it in the UI, and cleans it up via API",
+      "suite": "Hybrid API Setup & UI Verification",
+      "file": "tests/ui/favorites-hybrid.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1790,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@hybrid"
+      ]
+    },
+    {
+      "title": "seeds a favorite via API, verifies it in the UI, and cleans it up via API",
+      "suite": "Hybrid API Setup & UI Verification",
+      "file": "tests/ui/favorites-hybrid.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2210,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@hybrid"
+      ]
+    },
+    {
+      "title": "seeds a favorite via API, verifies it in the UI, and cleans it up via API",
+      "suite": "Hybrid API Setup & UI Verification",
+      "file": "tests/ui/favorites-hybrid.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2380,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@hybrid"
+      ]
+    },
+    {
+      "title": "seeds a favorite via API, verifies it in the UI, and cleans it up via API",
+      "suite": "Hybrid API Setup & UI Verification",
+      "file": "tests/ui/favorites-hybrid.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2050,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@hybrid"
+      ]
+    },
+    {
+      "title": "customer can sign in with valid credentials",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 2400,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "customer can sign in with valid credentials",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2820,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "customer can sign in with valid credentials",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2990,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "customer can sign in with valid credentials",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2660,
+      "retries": 0,
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "invalid credentials display an error message",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 1862,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "invalid credentials display an error message",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2282,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "invalid credentials display an error message",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2452,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "invalid credentials display an error message",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2122,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "submitting empty login form shows field validation errors",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 2412,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "submitting empty login form shows field validation errors",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2832,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "submitting empty login form shows field validation errors",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 3002,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "submitting empty login form shows field validation errors",
+      "suite": "Authentication",
+      "file": "tests/ui/login.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2672,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@auth"
+      ]
+    },
+    {
+      "title": "renders empty-state message when the products API returns no items",
+      "suite": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 2327,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@mock"
+      ]
+    },
+    {
+      "title": "renders empty-state message when the products API returns no items",
+      "suite": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2747,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@mock"
+      ]
+    },
+    {
+      "title": "renders empty-state message when the products API returns no items",
+      "suite": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2917,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@mock"
+      ]
+    },
+    {
+      "title": "renders empty-state message when the products API returns no items",
+      "suite": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2587,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@mock"
+      ]
+    },
+    {
+      "title": "degrades gracefully without uncaught errors when the products API returns 500",
+      "suite": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "project": "chromium",
+      "status": "passed",
+      "durationMs": 2079,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@mock"
+      ]
+    },
+    {
+      "title": "degrades gracefully without uncaught errors when the products API returns 500",
+      "suite": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "project": "firefox",
+      "status": "passed",
+      "durationMs": 2499,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@mock"
+      ]
+    },
+    {
+      "title": "degrades gracefully without uncaught errors when the products API returns 500",
+      "suite": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "project": "webkit",
+      "status": "passed",
+      "durationMs": 2669,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@mock"
+      ]
+    },
+    {
+      "title": "degrades gracefully without uncaught errors when the products API returns 500",
+      "suite": "Catalog Network Mocking & Error Resilience",
+      "file": "tests/ui/network-mocking.spec.ts",
+      "project": "mobile-chrome",
+      "status": "passed",
+      "durationMs": 2339,
+      "retries": 0,
+      "tags": [
+        "@regression",
+        "@mock"
+      ]
+    }
+  ]
+}

@@ -59,10 +59,17 @@ jobs:
           retention-days: 7
 
   merge-reports:
-    name: Merge Sharded HTML Report
+    name: Merge Sharded HTML Report & Publish Dashboard
     if: ${{ !cancelled() }}
     needs: [regression]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -84,9 +91,38 @@ jobs:
       - name: Merge shards into unified HTML report
         run: npx playwright merge-reports --reporter=html ./all-blob-reports
 
+      - name: Merge shards into JSON report for dashboard
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/results.json
+        run: npx playwright merge-reports --reporter=json ./all-blob-reports
+
       - name: Upload merged HTML report
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report-nightly
           path: playwright-report/
           retention-days: 30
+
+      - name: Assemble GitHub Pages site
+        run: |
+          rm -rf _site
+          mkdir -p _site/report
+          cp -r dashboard/* _site/
+          cp -r playwright-report/* _site/report/
+          node scripts/generate-dashboard-data.mjs \
+            --input playwright-report/results.json \
+            --output _site/data/latest.json \
+            --has-html-report \
+            --workflow "Nightly Regression"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

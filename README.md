@@ -1,6 +1,7 @@
 # Playwright TypeScript Portfolio
 
 [![Smoke & API Gate](https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/smoke.yml/badge.svg)](https://github.com/zarya-zarina/playwright-ts-portfolio/actions/workflows/smoke.yml)
+[![Live QA Dashboard](https://img.shields.io/badge/Live_Dashboard-GitHub_Pages-ff2ea6?style=flat&logo=githubpages&logoColor=white)](https://zarya-zarina.github.io/playwright-ts-portfolio/)
 
 End-to-end UI, REST API, security, hybrid, and network-mocking test automation framework built with **Playwright** and **TypeScript**, targeting the open-source [Practice Software Testing (Toolshop)](https://github.com/testsmith-io/practice-software-testing) e-commerce application.
 
@@ -56,10 +57,12 @@ npm run test:api         # API & security suite
 npm run test:regression  # Full @regression suite
 npm test                 # All projects and suites
 npm run report           # Open HTML report
+npm run dashboard:preview # Preview the GitHub Pages QA dashboard locally at http://localhost:4173
 ```
 
-## CI/CD Pipelines
+## CI/CD Pipelines & Live Dashboard
 
+- **[Live QA Dashboard (GitHub Pages)](https://zarya-zarina.github.io/playwright-ts-portfolio/):** Lisa Frank–inspired light/dark test automation dashboard with interactive tag/browser filtering and a quick link to trigger manual runs. Published automatically via [deploy-pages.yml](.github/workflows/deploy-pages.yml) and enriched with live results + hosted Playwright HTML reports by [nightly-regression.yml](.github/workflows/nightly-regression.yml).
 - **[Smoke & API Gate](.github/workflows/smoke.yml):** Runs on push/PR to `main` — TypeScript check, full API suite, and Chromium `@smoke` tests.
-- **[Nightly Regression](.github/workflows/nightly-regression.yml):** Runs daily at 06:00 UTC (and on demand) across 2 parallel shards for all browsers, merging blob reports into a single HTML artifact.
+- **[Nightly Regression](.github/workflows/nightly-regression.yml):** Runs daily at 06:00 UTC (and on demand) across 2 parallel shards for all browsers, merging blob reports into a single HTML artifact and publishing to GitHub Pages.
 - **[Manual Test Run](.github/workflows/manual-run.yml):** Parameterized `workflow_dispatch` allowing selection of `suite` (`smoke`, `regression`, `api`, `security`, `all`) and `browser` (`chromium`, `firefox`, `webkit`, `mobile-chrome`, `all`).

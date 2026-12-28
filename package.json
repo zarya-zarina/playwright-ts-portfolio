@@ -11,6 +11,9 @@
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
+    "dashboard:data": "node scripts/generate-dashboard-data.mjs --input playwright-report/results.json",
+    "dashboard:seed": "node scripts/generate-dashboard-data.mjs --seed",
+    "dashboard:preview": "node scripts/preview-dashboard.mjs",
     "typecheck": "tsc --noEmit"
   },
   "repository": {
